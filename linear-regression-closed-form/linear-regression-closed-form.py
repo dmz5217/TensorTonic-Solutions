@@ -7,14 +7,9 @@ def linear_regression_closed_form(X: list, y: list) -> list:
     """
     # Write code here
     # linear regression has closed form and gradient descent
-    lr = 0.01
+    # Xb = np.hstack([np.ones((X.shape[0],1)),X])
     X = np.array(X)
-    n, d = X.shape
-    w = np.zeros(d)
-    for _ in range(10000):
-        y_hat = X @ w
-        error = y_hat - y
-        grad = X.T @ error / n
-        w -= lr * grad
-    
+    y = np.array(y)
+    w = np.linalg.solve(X.T @ X, X.T @ y)
+
     return w
