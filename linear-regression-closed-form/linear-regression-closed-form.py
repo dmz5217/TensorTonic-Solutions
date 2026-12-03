@@ -10,6 +10,16 @@ def linear_regression_closed_form(X: list, y: list) -> list:
     # Xb = np.hstack([np.ones((X.shape[0],1)),X])
     X = np.array(X)
     y = np.array(y)
-    w = np.linalg.solve(X.T @ X, X.T @ y)
+    row, col = X.shape
+    print(col)
+    w = np.zeros(col)
+    lr = 0.01
+    for _ in range(10000):
+        # predict
+        prediction = X @ w
+        # grad loss
+        gradloss_w = 1 / row * (X.T @ (prediction - y))
+        # update
+        w -= lr * gradloss_w
 
     return w
