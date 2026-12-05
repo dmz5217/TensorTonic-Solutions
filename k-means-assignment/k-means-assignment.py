@@ -5,13 +5,12 @@ def k_means_assignment(points: list, centroids: list) -> list:
     """
     # Write code here
     points = np.array(points)
-    row, col = points.shape
-    assignment = np.zeros(row, dtype=int)
-    for i in range(row):
-        # point = [1, 1]
-        point = points[i]
-        inside = np.sum((centroids - point)**2, axis=1)
-        print("inside:", inside)
-        assignment[i] = np.argmin(inside)
-        print("assignment:", assignment)
-    return assignment
+    centroids = np.array(centroids)
+    result = np.zeros(len(points))
+    for i in range(len(points)):
+        p = points[i]
+        inside = np.sum((p - centroids)**2, axis=1)
+        assignment = np.argmin(inside)
+        print(assignment)
+        result[i] = assignment
+    return result
