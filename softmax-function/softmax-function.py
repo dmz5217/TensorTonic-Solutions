@@ -6,8 +6,12 @@ def softmax(x: list) -> np.ndarray:
     """
     # Write code here
     x = np.array(x)
-    m = np.max(x, axis=-1, keepdims=True)
-    top = np.exp(x-m)
-    bottom = np.sum(np.exp(x-m),axis=-1, keepdims=True)
-    p = top / bottom
+    m = np.max(x, axis = -1, keepdims=True) # case 2: shape (2,1)
+    print("m:", m)
+    p_top = np.exp(x - m) # case 2: shape (2,3)
+    print("p_top:", p_top)
+    p_bot = np.sum(np.exp(x - m), axis = -1, keepdims=True) # case 2: shape (2, 1)
+    print("p_bot:", p_bot)
+    p = p_top / p_bot
     return p
+    
